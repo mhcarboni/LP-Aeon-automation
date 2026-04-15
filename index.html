@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aeon Automation — Transforme seu WhatsApp em uma máquina de vendas imobiliárias</title>
+  <meta name="description" content="Automatize seus leads do WhatsApp para o CRM, receba resumos diários com IA e nunca mais perca o timing de uma negociação imobiliária." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #ffffff;
+      --bg2:       #f8fafc;
+      --bg3:       #f0f5f2;
+      --border:    rgba(0,0,0,0.08);
+      --accent:    #1d9e75;
+      --accent2:   #0e7a56;
+      --green:     #1d9e75;
+      --text:      #0f172a;
+      --muted:     #64748b;
+      --radius:    16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Utility ─── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(29,158,117,0.10); border: 1px solid rgba(29,158,117,0.3);
+      color: #0e7a56; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+    }
+    .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 15px;
+      padding: 14px 28px; border-radius: 10px; border: none; cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 0 24px rgba(29,158,117,0.35);
+    }
+    .btn-primary:hover { background: #178a65; transform: translateY(-2px); box-shadow: 0 0 32px rgba(29,158,117,0.5); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--muted); font-weight: 500; font-size: 15px;
+      padding: 14px 24px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(0,0,0,0.18); color: var(--text); }
+
+    /* ─── Navbar ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 16px 0;
+      border-bottom: 1px solid transparent;
+      transition: background .3s, border-color .3s, backdrop-filter .3s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 14px; color: var(--muted); font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-cta .btn-primary { padding: 10px 20px; font-size: 14px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      position: relative;
+      padding: 160px 0 100px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse at center, rgba(29,158,117,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; top: 100px; left: 10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(29,158,117,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 20px 0 24px;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, #1d9e75, #0e7a56);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .hero-social-proof {
+      margin-top: 48px;
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      flex-wrap: wrap;
+    }
+    .proof-item { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+    .proof-icon { font-size: 16px; }
+
+    /* ─── Dashboard mockup ─── */
+    .hero-mockup {
+      margin-top: 64px;
+      position: relative;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .mockup-frame {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.05);
+    }
+    .mockup-bar {
+      background: var(--bg3);
+      padding: 12px 20px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .mockup-dot:nth-child(1) { background: #ef4444; }
+    .mockup-dot:nth-child(2) { background: #f59e0b; }
+    .mockup-dot:nth-child(3) { background: #22c55e; }
+    .mockup-body { padding: 24px; display: grid; grid-template-columns: 200px 1fr; gap: 16px; min-height: 320px; }
+    .mockup-sidebar { display: flex; flex-direction: column; gap: 8px; }
+    .mock-lead {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px;
+      display: flex; align-items: center; gap: 10px;
+      transition: border-color .3s;
+    }
+    .mock-lead.active { border-color: rgba(29,158,117,0.5); background: rgba(29,158,117,0.06); }
+    .mock-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d9e75, #0e7a56);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+    }
+    .mock-lead-info { flex: 1; min-width: 0; }
+    .mock-lead-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mock-lead-sub { font-size: 11px; color: var(--muted); }
+    .mock-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; white-space: nowrap;
+    }
+    .mock-badge.new { background: rgba(29,158,117,0.12); color: #1d9e75; }
+    .mock-badge.follow { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .mockup-main { display: flex; flex-direction: column; gap: 12px; }
+    .mock-crm-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .mock-crm-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .mock-crm-title { font-size: 13px; font-weight: 700; }
+    .mock-status {
+      font-size: 11px; font-weight: 600; padding: 3px 10px;
+      background: rgba(29,158,117,0.12); color: #0e7a56; border-radius: 99px;
+    }
+    .mock-summary {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      background: rgba(29,158,117,0.06); border-left: 2px solid var(--accent);
+      padding: 10px 12px; border-radius: 0 8px 8px 0;
+    }
+    .mock-summary span { color: var(--text); font-weight: 500; }
+    .mock-tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .mock-tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 99px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .mock-followup {
+      background: rgba(29,158,117,0.06); border: 1px solid rgba(29,158,117,0.2);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .mock-followup-icon { font-size: 20px; }
+    .mock-followup-text { flex: 1; }
+    .mock-followup-title { font-size: 13px; font-weight: 600; color: #1d9e75; }
+    .mock-followup-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .mock-followup-btn {
+      font-size: 11px; font-weight: 600; padding: 5px 12px;
+      background: rgba(29,158,117,0.12); color: #1d9e75;
+      border-radius: 6px; border: none; cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .mockup-body { grid-template-columns: 1fr; }
+      .mockup-sidebar { display: none; }
+    }
+
+    /* ─── Divider with logos ─── */
+    .logos-strip {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .logos-strip p { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .logos-row { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .crm-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 15px; font-weight: 700; color: #94a3b8;
+      transition: color .2s;
+    }
+    .crm-logo:hover { color: #64748b; }
+    .crm-logo .icon { font-size: 20px; }
+
+    /* ─── Problem Section ─── */
+    .section { padding: 100px 0; }
+    .section-label { text-align: center; margin-bottom: 16px; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+
+    .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .problem-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .problem-card:hover { border-color: rgba(0,0,0,0.14); transform: translateY(-4px); }
+    .problem-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+    .problem-emoji { font-size: 32px; margin-bottom: 16px; }
+    .problem-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .problem-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── Features / Solution ─── */
+    .features-section { padding: 100px 0; background: var(--bg2); }
+
+    .feature-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+    .feature-block:last-child { margin-bottom: 0; }
+    .feature-block.reverse { direction: rtl; }
+    .feature-block.reverse > * { direction: ltr; }
+
+    .feature-content .tag { margin-bottom: 20px; }
+    .feature-content h2 {
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .feature-content p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 15px; color: var(--muted);
+    }
+    .feature-list li .check {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(34,197,94,0.15); color: #4ade80;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0; margin-top: 2px;
+    }
+    .feature-list li strong { color: var(--text); }
+
+    .feature-visual {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+    }
+
+    /* WhatsApp flow visual */
+    .flow-visual { display: flex; flex-direction: column; gap: 12px; }
+    .flow-step {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .flow-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .flow-icon.wpp { background: rgba(29,158,117,0.12); }
+    .flow-icon.crm { background: rgba(29,158,117,0.12); }
+    .flow-icon.ai  { background: rgba(29,158,117,0.12); }
+    .flow-icon.bot { background: rgba(251,191,36,0.12); }
+    .flow-text { flex: 1; }
+    .flow-text strong { font-size: 13px; display: block; margin-bottom: 2px; }
+    .flow-text span { font-size: 12px; color: var(--muted); }
+    .flow-arrow { color: var(--muted); font-size: 18px; text-align: center; }
+    .flow-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px;
+      border-radius: 99px; white-space: nowrap;
+    }
+    .flow-badge.auto { background: rgba(29,158,117,0.12); color: #1d9e75; }
+    .flow-badge.ai-badge { background: rgba(29,158,117,0.12); color: #0e7a56; }
+
+    /* AI Summary visual */
+    .summary-visual { display: flex; flex-direction: column; gap: 14px; }
+    .summary-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .summary-header h4 { font-size: 13px; font-weight: 700; }
+    .summary-date { font-size: 11px; color: var(--muted); }
+    .ai-summary-block {
+      background: rgba(29,158,117,0.06); border: 1px solid rgba(29,158,117,0.2);
+      border-radius: 12px; padding: 16px;
+    }
+    .ai-label {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; color: #1d9e75;
+      text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+    .ai-label::before {
+      content: '✦';
+    }
+    .ai-text {
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+    }
+    .ai-text strong { color: var(--text); }
+    .ai-insights { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .insight-chip {
+      font-size: 11px; padding: 4px 10px; border-radius: 99px;
+      font-weight: 600;
+    }
+    .insight-chip.hot { background: rgba(239,68,68,0.10); color: #dc2626; }
+    .insight-chip.price { background: rgba(251,191,36,0.12); color: #d97706; }
+    .insight-chip.apt { background: rgba(29,158,117,0.10); color: #1d9e75; }
+
+    /* Followup visual */
+    .followup-visual { display: flex; flex-direction: column; gap: 14px; }
+    .followup-timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: flex; gap: 14px; padding-bottom: 20px;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute; left: 15px; top: 32px; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0; z-index: 1;
+    }
+    .timeline-dot.day1 { background: rgba(29,158,117,0.15); }
+    .timeline-dot.day3 { background: rgba(29,158,117,0.10); }
+    .timeline-dot.day7 { background: rgba(251,191,36,0.15); }
+    .timeline-content { flex: 1; }
+    .timeline-when { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+    .timeline-msg {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; color: var(--muted); line-height: 1.5;
+    }
+    .timeline-msg strong { color: var(--text); }
+    .wpp-bubble {
+      background: rgba(29,158,117,0.07); border: 1px solid rgba(29,158,117,0.15);
+      border-radius: 10px 10px 10px 0; padding: 10px 14px;
+      font-size: 13px; line-height: 1.5; position: relative;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .feature-block { grid-template-columns: 1fr; gap: 40px; }
+      .feature-block.reverse { direction: ltr; }
+    }
+
+    /* ─── How It Works ─── */
+    .steps-section { padding: 100px 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 64px; }
+    .step-card {
+      background: var(--bg2); padding: 36px 28px;
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .step-card:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .step-card:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+    .step-card:hover { background: var(--bg3); }
+    .step-number {
+      font-size: 56px; font-weight: 900; color: rgba(0,0,0,0.05);
+      position: absolute; top: 12px; right: 20px; line-height: 1;
+      font-family: 'Inter', sans-serif;
+    }
+    .step-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(29,158,117,0.15), rgba(14,122,86,0.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 20px;
+      border: 1px solid rgba(29,158,117,0.2);
+    }
+    .step-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .step-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    @media (max-width: 600px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+      .step-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+    }
+
+    /* ─── Stats ─── */
+    .stats-section {
+      padding: 80px 0;
+      background: linear-gradient(180deg, transparent, rgba(29,158,117,0.05), transparent);
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; }
+    .stat-card {
+      text-align: center; padding: 40px 24px;
+      background: var(--bg2); border: 1px solid var(--border);
+    }
+    .stat-card:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .stat-card:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+    .stat-value {
+      font-size: 48px; font-weight: 900; letter-spacing: -0.04em;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-card:first-child { border-radius: var(--radius) 0 0 0; }
+      .stat-card:nth-child(2) { border-radius: 0 var(--radius) 0 0; }
+      .stat-card:nth-child(3) { border-radius: 0 0 0 var(--radius); }
+      .stat-card:last-child { border-radius: 0 0 var(--radius) 0; }
+    }
+
+    /* ─── Testimonials ─── */
+    .testimonials-section { padding: 100px 0; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 64px; }
+    .testimonial-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: border-color .2s, transform .2s;
+    }
+    .testimonial-card:hover { border-color: rgba(0,0,0,0.14); transform: translateY(-4px); }
+    .testimonial-stars { color: #fbbf24; font-size: 16px; margin-bottom: 16px; }
+    .testimonial-text { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-text strong { color: var(--text); font-style: normal; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d9e75, #0e7a56);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700;
+    }
+    .author-name { font-size: 14px; font-weight: 700; }
+    .author-role { font-size: 12px; color: var(--muted); }
+
+    /* ─── Pricing ─── */
+    .pricing-section { padding: 100px 0; background: var(--bg2); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 64px auto 0; }
+    .pricing-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+      position: relative; transition: transform .2s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: rgba(29,158,117,0.5);
+      box-shadow: 0 0 40px rgba(29,158,117,0.12);
+    }
+    .pricing-card.featured::before {
+      content: 'Mais Popular';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 99px;
+    }
+    .plan-name { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+    .plan-price { font-size: 48px; font-weight: 900; letter-spacing: -0.04em; margin-bottom: 4px; }
+    .plan-price small { font-size: 18px; font-weight: 500; color: var(--muted); }
+    .plan-period { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .plan-desc { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .plan-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--muted);
+    }
+    .plan-features li .check { color: #1d9e75; font-size: 14px; }
+    .plan-features li strong { color: var(--text); }
+    .plan-btn {
+      display: block; width: 100%; text-align: center;
+      padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      transition: all .2s; cursor: pointer;
+    }
+    .plan-btn.primary { background: var(--accent); color: #fff; border: none; box-shadow: 0 0 20px rgba(29,158,117,0.3); }
+    .plan-btn.primary:hover { background: #178a65; }
+    .plan-btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .plan-btn.outline:hover { border-color: rgba(0,0,0,0.18); }
+
+    /* ─── FAQ ─── */
+    .faq-section { padding: 100px 0; }
+    .faq-list { max-width: 720px; margin: 64px auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color .2s;
+    }
+    .faq-item.open { border-color: rgba(29,158,117,0.3); }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; cursor: pointer;
+      font-size: 15px; font-weight: 600;
+      user-select: none;
+    }
+    .faq-chevron {
+      font-size: 12px; color: var(--muted);
+      transition: transform .3s;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .3s ease;
+    }
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 14px; color: var(--muted); line-height: 1.7;
+    }
+
+    /* ─── CTA Final ─── */
+    .cta-section { padding: 120px 0; text-align: center; position: relative; overflow: hidden; }
+    .cta-glow {
+      position: absolute; bottom: -200px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(29,158,117,0.08) 0%, transparent 70%);
+    }
+    .cta-section h2 {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-section p { font-size: 18px; color: var(--muted); margin-bottom: 40px; }
+    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .cta-note { margin-top: 20px; font-size: 13px; color: var(--muted); }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+      background: var(--bg);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--muted); transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 13px; color: var(--muted); }
+
+    /* ─── Scroll animations ─── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Notification pop ─── */
+    .notification-pop {
+      position: fixed; bottom: 32px; left: 32px; z-index: 200;
+      background: var(--bg3); border: 1px solid rgba(29,158,117,0.3);
+      border-radius: 14px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transform: translateX(-140%); transition: transform .5s cubic-bezier(.34,1.56,.64,1);
+      max-width: 300px;
+    }
+    .notification-pop.show { transform: translateX(0); }
+    .notif-icon { font-size: 22px; }
+    .notif-text strong { font-size: 13px; display: block; margin-bottom: 2px; }
+    .notif-text span { font-size: 12px; color: var(--muted); }
+    .notif-close { color: var(--muted); cursor: pointer; font-size: 14px; align-self: flex-start; }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navbar ─── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">⚡</div>
+        Aeon
+      </a>
+      <div class="nav-links">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#precos">Preços</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#precos" class="btn-primary">Começar agora →</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Hero ─── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="tag fade-in"><span class="dot"></span> Automação para corretores de imóveis</div>
+    <h1 class="fade-in">
+      Seu WhatsApp conectado<br>ao CRM. <span class="highlight">Automático.</span>
+    </h1>
+    <p class="fade-in">
+      Nunca mais perca um lead. Cada conversa vira uma negociação no CRM, com resumo diário gerado por IA e follow-ups automáticos no momento certo.
+    </p>
+    <div class="hero-actions fade-in">
+      <a href="#precos" class="btn-primary">Quero automatizar meus leads →</a>
+      <a href="#como-funciona" class="btn-ghost">Ver como funciona</a>
+    </div>
+    <div class="hero-social-proof fade-in">
+      <div class="proof-item"><span class="proof-icon">🏢</span> Para corretores autônomos e imobiliárias</div>
+      <div class="proof-item"><span class="proof-icon">⚡</span> Setup em menos de 15 minutos</div>
+      <div class="proof-item"><span class="proof-icon">🔒</span> Sem acesso à sua conta bancária</div>
+    </div>
+
+    <!-- Dashboard Mockup -->
+    <div class="hero-mockup fade-in">
+      <div class="mockup-frame">
+        <div class="mockup-bar">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="mock-lead active">
+              <div class="mock-avatar">RC</div>
+              <div class="mock-lead-info">
+                <div class="mock-lead-name">Ricardo C.</div>
+                <div class="mock-lead-sub">Ap. 3 quartos</div>
+              </div>
+              <span class="mock-badge new">Novo</span>
+            </div>
+            <div class="mock-lead">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,#1d9e75,#f59e0b)">AM</div>
+              <div class="mock-lead-info">
+                <div class="mock-lead-name">Ana M.</div>
+                <div class="mock-lead-sub">Casa c/ quintal</div>
+              </div>
+              <span class="mock-badge follow">Follow</span>
+            </div>
+            <div class="mock-lead">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,#0e7a56,#1d9e75)">JP</div>
+              <div class="mock-lead-info">
+                <div class="mock-lead-name">João P.</div>
+                <div class="mock-lead-sub">Comercial</div>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-main">
+            <div class="mock-crm-card">
+              <div class="mock-crm-header">
+                <span class="mock-crm-title">Ricardo C. — Negociação #247</span>
+                <span class="mock-status">Em andamento</span>
+              </div>
+              <div class="mock-summary">
+                <div class="ai-label">Resumo IA — hoje</div>
+                <span>Cliente busca ap. com <strong>3 quartos, Zona Sul</strong>. Interesse no empreendimento Vista Park. <strong>Aguarda proposta</strong> com condições de financiamento. Score de interesse: <strong style="color:#1d9e75">alto</strong>.</span>
+              </div>
+              <div class="mock-tags">
+                <span class="mock-tag">3 quartos</span>
+                <span class="mock-tag">Zona Sul</span>
+                <span class="mock-tag">Financiamento</span>
+                <span class="mock-tag">Alta prioridade</span>
+              </div>
+            </div>
+            <div class="mock-followup">
+              <span class="mock-followup-icon">📲</span>
+              <div class="mock-followup-text">
+                <div class="mock-followup-title">Follow-up automático programado</div>
+                <div class="mock-followup-sub">Mensagem será enviada amanhã às 10h se não houver resposta</div>
+              </div>
+              <button class="mock-followup-btn">Ver mensagem</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CRM Logos ─── -->
+<div class="logos-strip">
+  <div class="container">
+    <p>Integra com os principais CRMs do mercado imobiliário</p>
+    <div class="logos-row">
+      <div class="crm-logo"><span class="icon">🏗️</span> Pipedrive</div>
+      <div class="crm-logo"><span class="icon">📊</span> Salesforce</div>
+      <div class="crm-logo"><span class="icon">🏠</span> Superlógica</div>
+      <div class="crm-logo"><span class="icon">📋</span> Reenova</div>
+      <div class="crm-logo"><span class="icon">🔗</span> e outros via API</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Problems ─── -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag">O problema</span>
+    </div>
+    <h2 class="section-title fade-in">Você trabalha no <em style="color:#ef4444">caos</em>.<br>Seus concorrentes, não.</h2>
+    <p class="section-desc fade-in">O corretor moderno gerencia dezenas de leads simultâneos. Sem automação, é impossível não deixar dinheiro na mesa.</p>
+    <div class="problems-grid">
+      <div class="problem-card fade-in">
+        <div class="problem-emoji">📱</div>
+        <h3>WhatsApp abarrotado, CRM vazio</h3>
+        <p>Leads chegam pelo WhatsApp mas nunca chegam ao CRM. Sem histórico, você repete as mesmas perguntas e parece despreparado.</p>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="problem-emoji">🧠</div>
+        <h3>Difícil lembrar de cada conversa</h3>
+        <p>Com dezenas de clientes ativos, você simplesmente não consegue reter todos os detalhes e perde o contexto nas negociações.</p>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="problem-emoji">⏰</div>
+        <h3>Follow-up esquecido = negócio perdido</h3>
+        <p>Você sabe que precisa dar retorno, mas o dia passa, e quando lembra o cliente já fechou com outro corretor.</p>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="problem-emoji">📉</div>
+        <h3>Timing é tudo no mercado imobiliário</h3>
+        <p>Clientes compram quando estão prontos. Uma mensagem no momento errado, ou nenhuma mensagem, pode custar uma comissão inteira.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Features ─── -->
+<section class="features-section" id="funcionalidades">
+  <div class="container">
+    <div class="section-label" style="text-align:center">
+      <span class="tag">A solução</span>
+    </div>
+    <h2 class="section-title fade-in">Três automações que<br>transformam seu negócio</h2>
+    <p class="section-desc fade-in">Cada lead capturado, cada conversa registrada, cada follow-up enviado — tudo no piloto automático.</p>
+
+    <!-- Feature 1: WhatsApp → CRM -->
+    <div class="feature-block fade-in" style="margin-top: 80px;">
+      <div class="feature-content">
+        <span class="tag">01 — Captura de Leads</span>
+        <h2>Lead no WhatsApp → Negociação no CRM<br><span class="highlight">instantaneamente</span></h2>
+        <p>Quando um novo contato envia mensagem para você no WhatsApp, a Aeon identifica automaticamente que é um lead e cria uma negociação completa no seu CRM — com nome, telefone, canal de origem e primeira mensagem.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span>Detecção automática de <strong>novos contatos</strong></span></li>
+          <li><span class="check">✓</span> <span>Negociação criada no CRM em <strong>menos de 30 segundos</strong></span></li>
+          <li><span class="check">✓</span> <span>Dados completos: nome, telefone, <strong>mensagem inicial</strong></span></li>
+          <li><span class="check">✓</span> <span>Funciona 24h por dia, <strong>7 dias por semana</strong></span></li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="flow-visual">
+          <div class="flow-step">
+            <div class="flow-icon wpp">💬</div>
+            <div class="flow-text">
+              <strong>WhatsApp</strong>
+              <span>"Olá, vi o anúncio do ap. na Av. Paulista..."</span>
+            </div>
+            <span class="flow-badge auto">Novo lead</span>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">
+            <div class="flow-icon ai">⚡</div>
+            <div class="flow-text">
+              <strong>Aeon detecta</strong>
+              <span>Novo contato identificado, iniciando automação</span>
+            </div>
+            <span class="flow-badge auto">Auto</span>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">
+            <div class="flow-icon crm">📊</div>
+            <div class="flow-text">
+              <strong>CRM atualizado</strong>
+              <span>Negociação #248 criada — Maria S. | Ap. Paulista</span>
+            </div>
+            <span class="flow-badge auto">✓ Pronto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2: AI Summary -->
+    <div class="feature-block reverse fade-in">
+      <div class="feature-content">
+        <span class="tag">02 — Resumo com IA</span>
+        <h2>Cada conversa<br>resumida pela <span class="highlight">IA toda noite</span></h2>
+        <p>Ao final de cada dia, a Aeon analisa todas as conversas com seus leads ativos, extrai as informações mais relevantes e salva um resumo inteligente diretamente na negociação do CRM.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span>Resumo gerado <strong>automaticamente todo dia</strong></span></li>
+          <li><span class="check">✓</span> <span>Extração de <strong>preferências, objeções e próximos passos</strong></span></li>
+          <li><span class="check">✓</span> <span>Score de interesse para <strong>priorizar seus leads</strong></span></li>
+          <li><span class="check">✓</span> <span>Histórico salvo no CRM para <strong>consulta futura</strong></span></li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="summary-visual">
+          <div class="summary-header">
+            <h4>Negociação #248 — Maria S.</h4>
+            <span class="summary-date">Resumo de hoje</span>
+          </div>
+          <div class="ai-summary-block">
+            <div class="ai-label">Resumo gerado por IA</div>
+            <p class="ai-text">
+              Cliente demonstrou <strong>alto interesse</strong> no Edifício Vista Paulista. Perguntou sobre <strong>vagas de garagem</strong> (precisa de 2) e <strong>playground</strong>. Orçamento declarado: <strong>até R$ 850k</strong>. Solicitou visita para esta semana. <strong>Aguarda confirmação de horário.</strong>
+            </p>
+            <div class="ai-insights">
+              <span class="insight-chip hot">🔥 Lead quente</span>
+              <span class="insight-chip price">💰 R$ 850k</span>
+              <span class="insight-chip apt">🏠 Ap. 3q + 2 vagas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3: Follow-up -->
+    <div class="feature-block fade-in">
+      <div class="feature-content">
+        <span class="tag">03 — Follow-up Automático</span>
+        <h2>Nunca mais esqueça<br>de dar <span class="highlight">retorno</span></h2>
+        <p>Defina as regras uma única vez e a Aeon garante que cada lead receba atenção no momento certo. Mensagens personalizadas enviadas automaticamente via WhatsApp, sem você precisar fazer nada.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> <span>Regras personalizadas por <strong>etapa da negociação</strong></span></li>
+          <li><span class="check">✓</span> <span>Mensagens enviadas via WhatsApp com <strong>seu nome</strong></span></li>
+          <li><span class="check">✓</span> <span>Pausa automática quando o cliente <strong>responde</strong></span></li>
+          <li><span class="check">✓</span> <span>Templates inteligentes com <strong>contexto da negociação</strong></span></li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="followup-visual">
+          <div style="font-size:13px; font-weight:600; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em;">Sequência automática</div>
+          <div class="followup-timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot day1">📲</div>
+              <div class="timeline-content">
+                <div class="timeline-when">Após 1 dia sem resposta</div>
+                <div class="wpp-bubble">
+                  Oi, <strong>Maria</strong>! Tudo bem? Queria confirmar se você ainda tem interesse no Vista Paulista. Tenho um horário disponível amanhã às 10h! 😊
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot day3">📲</div>
+              <div class="timeline-content">
+                <div class="timeline-when">Após 3 dias sem resposta</div>
+                <div class="wpp-bubble">
+                  Maria, surgiram <strong>2 novas unidades</strong> com as características que você busca. Posso te enviar os detalhes?
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot day7">📲</div>
+              <div class="timeline-content">
+                <div class="timeline-when">Após 7 dias sem resposta</div>
+                <div class="wpp-bubble">
+                  Oi Maria! Suas condições de preferência ainda estão disponíveis. Quando seria um bom momento para conversar?
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── How It Works ─── -->
+<section class="steps-section" id="como-funciona">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag">Como funciona</span>
+    </div>
+    <h2 class="section-title fade-in">Configure uma vez.<br>Funciona para sempre.</h2>
+    <p class="section-desc fade-in">Em menos de 15 minutos você já tem a automação rodando.</p>
+    <div class="steps-grid">
+      <div class="step-card fade-in">
+        <div class="step-number">1</div>
+        <div class="step-icon">🔗</div>
+        <h3>Conecte seu WhatsApp</h3>
+        <p>Escaneie o QR Code no painel da Aeon e autorize a conexão com seu WhatsApp em segundos.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-number">2</div>
+        <div class="step-icon">📊</div>
+        <h3>Integre seu CRM</h3>
+        <p>Selecione seu CRM na lista ou informe a API. Configuramos a integração automaticamente.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-number">3</div>
+        <div class="step-icon">⚙️</div>
+        <h3>Defina suas regras</h3>
+        <p>Configure quando e como os follow-ups devem ser enviados de acordo com seu processo de vendas.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-number">4</div>
+        <div class="step-icon">🚀</div>
+        <h3>Pronto — tudo automático</h3>
+        <p>A partir daí, todo lead capturado, todo resumo gerado, todo follow-up enviado — sem você precisar fazer nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Stats ─── -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-value">3x</div>
+        <div class="stat-label">mais leads convertidos com follow-up automático</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-value">2h</div>
+        <div class="stat-label">economizadas por dia em tarefas manuais</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-value">0</div>
+        <div class="stat-label">leads esquecidos no WhatsApp após a automação</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-value">15min</div>
+        <div class="stat-label">para configurar e começar a usar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials ─── -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag">Depoimentos</span>
+    </div>
+    <h2 class="section-title fade-in">Corretores que pararam<br>de perder negócios</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Antes eu tinha leads sumindo no WhatsApp toda semana. Agora <strong>tudo vai pro CRM automaticamente</strong> e consigo ver em qual etapa cada cliente está. Fechei dois negócios no primeiro mês."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MF</div>
+          <div>
+            <div class="author-name">Marcos Ferreira</div>
+            <div class="author-role">Corretor autônomo — São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"O resumo diário com IA é <strong>incrível</strong>. Chego na segunda-feira e em 5 minutos sei exatamente onde cada cliente está. Antes eu perdia muito tempo relendo conversas antigas."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#1d9e75,#f59e0b)">CP</div>
+          <div>
+            <div class="author-name">Carla Pereira</div>
+            <div class="author-role">Gerente comercial — Imobiliária Prime</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"O follow-up automático foi <strong>game changer</strong>. Tinha clientes que eu achava que tinham desistido e o sistema mandou mensagem automaticamente — dois voltaram e compraram."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#0e7a56,#1d9e75)">RL</div>
+          <div>
+            <div class="author-name">Rafael Lima</div>
+            <div class="author-role">Corretor — Belo Horizonte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Pricing ─── -->
+<section class="pricing-section" id="precos">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag">Planos</span>
+    </div>
+    <h2 class="section-title fade-in">Invista menos que<br>uma comissão perdida</h2>
+    <p class="section-desc fade-in">Sem contrato de fidelidade. Cancele quando quiser.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-in">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><small>R$</small> 97</div>
+        <div class="plan-period">por mês</div>
+        <p class="plan-desc">Ideal para corretores autônomos que querem automatizar o essencial.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> <span>1 número de WhatsApp</span></li>
+          <li><span class="check">✓</span> <span>Até <strong>100 leads/mês</strong></span></li>
+          <li><span class="check">✓</span> <span>Integração com 1 CRM</span></li>
+          <li><span class="check">✓</span> <span>Resumo diário com IA</span></li>
+          <li><span class="check">✓</span> <span>Follow-up automático básico</span></li>
+          <li><span class="check">✓</span> <span>Suporte via WhatsApp</span></li>
+        </ul>
+        <a href="#" class="plan-btn outline">Começar agora</a>
+      </div>
+      <div class="pricing-card featured fade-in">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><small>R$</small> 197</div>
+        <div class="plan-period">por mês</div>
+        <p class="plan-desc">Para corretores de alta performance e pequenas imobiliárias.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> <span>Até <strong>3 números</strong> de WhatsApp</span></li>
+          <li><span class="check">✓</span> <span>Leads <strong>ilimitados</strong></span></li>
+          <li><span class="check">✓</span> <span>Integração com <strong>múltiplos CRMs</strong></span></li>
+          <li><span class="check">✓</span> <span>Resumo com IA + score de interesse</span></li>
+          <li><span class="check">✓</span> <span>Follow-up avançado com <strong>templates</strong></span></li>
+          <li><span class="check">✓</span> <span>Dashboard de métricas</span></li>
+          <li><span class="check">✓</span> <span>Suporte prioritário</span></li>
+        </ul>
+        <a href="#" class="plan-btn primary">Começar agora →</a>
+      </div>
+      <div class="pricing-card fade-in">
+        <div class="plan-name">Imobiliária</div>
+        <div class="plan-price" style="font-size:32px;letter-spacing:-0.02em">Sob consulta</div>
+        <div class="plan-period">&nbsp;</div>
+        <p class="plan-desc">Solução completa para times de corretores e imobiliárias de médio e grande porte.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> <span>Números <strong>ilimitados</strong></span></li>
+          <li><span class="check">✓</span> <span>Gestão de <strong>equipe</strong> de corretores</span></li>
+          <li><span class="check">✓</span> <span>Integrações <strong>customizadas</strong></span></li>
+          <li><span class="check">✓</span> <span>Relatórios gerenciais</span></li>
+          <li><span class="check">✓</span> <span>Onboarding dedicado</span></li>
+          <li><span class="check">✓</span> <span>SLA e suporte <strong>premium</strong></span></li>
+        </ul>
+        <a href="#" class="plan-btn outline">Falar com especialista</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag">FAQ</span>
+    </div>
+    <h2 class="section-title fade-in">Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Preciso instalar algum aplicativo no meu celular?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Não. A Aeon funciona 100% em nuvem. Você conecta seu WhatsApp via QR Code pelo nosso painel web e pronto — a automação roda em segundo plano sem precisar de nenhum app adicional no seu celular.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Meu WhatsApp pode ser banido por usar automação?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Nossa tecnologia opera de forma segura, respeitando os limites de uso da plataforma. Os follow-ups são enviados de forma gradual e personalizada, não como spam em massa. Milhares de corretores usam ferramentas similares sem problemas. Recomendamos usar um número dedicado ao trabalho para maior segurança.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Funciona com qualquer CRM imobiliário?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Temos integração nativa com os principais CRMs do mercado (Pipedrive, Salesforce, Reenova, Superlógica). Para outros sistemas, oferecemos integração via API REST e Webhook. Se você usa um CRM específico, entre em contato — provavelmente já temos ou conseguimos desenvolver a integração.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          O follow-up automático substitui o contato humano?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Não — e essa é a nossa filosofia. O follow-up automático garante que nenhum lead seja esquecido. Assim que o cliente responde, você assume a conversa normalmente. A automação serve para manter o contato ativo e quente, não para substituir o relacionamento que você já construiu.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Quanto tempo leva para configurar tudo?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            A configuração básica leva menos de 15 minutos: conectar o WhatsApp, integrar o CRM e definir as primeiras regras de follow-up. Para configurações mais avançadas, nossa equipe de onboarding te acompanha em uma chamada de 30 minutos inclusa em todos os planos.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Posso cancelar a qualquer momento?
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Sim, sem multa ou fidelidade. Você pode cancelar pela própria plataforma a qualquer momento. Seu acesso fica ativo até o fim do período pago.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA Final ─── -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <span class="tag" style="margin-bottom:24px; display:inline-flex;">Comece hoje</span>
+    <h2 class="fade-in">
+      Seu próximo lead não pode<br>esperar até amanhã.
+    </h2>
+    <p class="fade-in">Configure em 15 minutos e nunca mais perca uma negociação por falta de follow-up.</p>
+    <div class="cta-actions fade-in">
+      <a href="#precos" class="btn-primary" style="font-size:17px; padding:16px 36px;">Começar agora — é rápido →</a>
+    </div>
+    <p class="cta-note fade-in">Sem cartão de crédito para começar. Cancele quando quiser.</p>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">⚡</div>
+        Aeon Automation
+      </a>
+      <div class="footer-links">
+        <a href="#">Termos de uso</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Contato</a>
+      </div>
+      <p class="footer-copy">© 2025 Aeon Automation. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Notification Pop ─── -->
+<div class="notification-pop" id="notifPop">
+  <span class="notif-icon">🎉</span>
+  <div class="notif-text">
+    <strong>Carlos de Ribeirão Preto</strong>
+    <span>acabou de se cadastrar na Aeon</span>
+  </div>
+  <span class="notif-close" onclick="document.getElementById('notifPop').classList.remove('show')">✕</span>
+</div>
+
+<script>
+  // ─── Navbar scroll ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ─── Scroll animations ───
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ─── FAQ toggle ───
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // ─── Social proof notifications ───
+  const names = [
+    ['Carlos', 'Ribeirão Preto'], ['Ana Lima', 'São Paulo'], ['Pedro Costa', 'BH'],
+    ['Julia M.', 'Curitiba'], ['Rafael S.', 'Rio de Janeiro'], ['Fernanda O.', 'Porto Alegre']
+  ];
+  let notifIndex = 0;
+  const pop = document.getElementById('notifPop');
+  function showNotif() {
+    const [name, city] = names[notifIndex % names.length];
+    pop.querySelector('strong').textContent = `${name} de ${city}`;
+    pop.classList.add('show');
+    setTimeout(() => pop.classList.remove('show'), 4000);
+    notifIndex++;
+    setTimeout(showNotif, 9000 + Math.random() * 6000);
+  }
+  setTimeout(showNotif, 3000);
+</script>
+</body>
+</html>
